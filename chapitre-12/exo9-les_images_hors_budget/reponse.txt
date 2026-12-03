@@ -1,0 +1,8 @@
+La moyenne :
+La moyenne vaut 10650 microsecondes, sous le budget de 11100. Un rapport qui ne donnerait que la moyenne conclurait que tout va bien, avec une marge d'environ 4 %. C'est faux : 6 images sur 24 dépassent le budget, soit 250 pour mille, et la pire monte à 14800, un tiers au-dessus du budget. Dans un casque, chacune de ces six images se voit. La médiane (10050) dit seulement que l'image ordinaire tient ; le nombre d'images hors budget dit que l'expérience ne tient pas.
+
+Réparties ou groupées :
+Les dépassements sont groupés. Cinq des six images hors budget se suivent, de l'image 15 à l'image 19 (12400, 13900, 14800, 12100, 11600) : la série monte, culmine à l'image 17, puis redescend. La sixième, l'image 24 (11200), est isolée et ne dépasse que de 100. Avant l'image 15, toutes les images tiennent autour de 10000. Il ne s'agit donc pas d'un rendu trop lourd en permanence, mais d'un événement qui a duré cinq images.
+
+Une cause possible :
+Pendant les images 15 à 19, la carte a eu une charge passagère. Par exemple, un effet de particules ou une explosion est entré dans le champ, ou bien un nouvel objet est apparu et ses textures et ses shaders ont été chargés et compilés pendant le rendu. La forme de la série, qui monte, culmine puis redescend, correspond à un effet qui grossit puis s'éteint, ou à un chargement qui se termine. Pour le vérifier, il faudrait relancer la mesure en coupant les particules, ou en préchargeant les ressources, et voir si la série disparaît.
