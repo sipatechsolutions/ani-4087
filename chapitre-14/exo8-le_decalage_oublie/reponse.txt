@@ -1,0 +1,8 @@
+Ce qu'on entend :
+Aux images 4 à 6, le visiteur a avancé de quatre mètres au manche : il a dépassé la source, qui est maintenant à environ un mètre de lui (1000, 1004 puis 1414 mm avec l'auditeur AVEC). Avec l'auditeur SANS, il entend au contraire la source toujours au loin, à 3000 mm, comme s'il n'avait pas bougé : le son ne se rapproche jamais, ne devient pas plus fort, et ne passe pas derrière lui. L'auditeur SANS est resté au point de départ, en (0, 0), alors que le visiteur est en (0, -4000). Pire, le côté s'inverse : à l'image 5, la source est à gauche pour l'auditeur AVEC et à droite pour l'auditeur SANS, et à l'image 6 elle est à droite pour AVEC et à gauche pour SANS. Le visiteur voit la source d'un côté et l'entend de l'autre. L'écart de distance monte jusqu'à 2000 mm (ECART_MAX 2000).
+
+La correction :
+const Vec auditeur = {tete.x + decalage.x, tete.z + decalage.z};
+
+Pourquoi personne ne le signale :
+L'erreur n'est pas un calcul impossible : l'auditeur SANS a une position tout à fait valide, celle de la tête que rend le casque. Toutes les valeurs sont des nombres normaux, il n'y a ni division par zéro, ni pointeur nul, ni indice hors du tableau, donc rien ne plante et aucun message ne s'affiche. Le moteur audio fait exactement ce qu'on lui demande : il place l'auditeur à un endroit faux mais possible. Le son continue de sortir, simplement depuis le mauvais endroit. Et tant que le visiteur ne se déplace pas au manche, le décalage vaut (0, 0) et les deux auditeurs entendent la même chose (image 1) : l'erreur n'apparaît qu'en se déplaçant, et seulement à l'oreille. Seul un test qui compare la position de l'auditeur à celle du visiteur dans le monde, ou une personne qui écoute en se déplaçant, peut la trouver.
