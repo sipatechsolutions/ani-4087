@@ -1,13 +1,14 @@
-# Chapitre 3 — Exercice 1 : Le projet minimal
+# Chapitre 3 — Exercice 1 : le projet minimal
 
-## Énoncé
-Écrire le fichier de projet de la salle et le faire construire. Le programme n'a rien à
-faire : une fonction `main` qui rend zéro suffit. Rendre le fichier et la sortie de
-`jenga build`.
+Machine : PC portable Windows 10 Famille (Intel Core i5-2450M), Jenga 2.12.1, clang 22.1.8 (MSYS2 UCRT64). Les sorties ci-dessous sont copiées telles quelles depuis le terminal (couleurs retirées, bannière JENGA retirée).
 
-## Le fichier de projet — `Salle.jenga`
+## Le fichier de projet : `Salle.jenga`
+
 ```python
 from Jenga import *
+
+# Fichier de projet minimal de la salle.
+# Le programme ne fait rien : un main qui rend zero suffit.
 
 with workspace("Salle"):
     configurations(["Debug", "Release"])
@@ -21,40 +22,61 @@ with workspace("Salle"):
         files(["src/**/*.cpp"])
 ```
 
-## La source — `src/main.cpp`
+## La source : `src/main.cpp`
+
 ```cpp
+// La salle - projet minimal.
+// Le programme n'a rien a faire pour l'instant : il rend zero.
+
 int main() {
     return 0;
 }
 ```
 
-## Structure du dossier
-```
-exo1-le_projet_minimal/
-  Salle.jenga
-  src/
-    main.cpp
-```
+## Sortie de `jenga build`
 
-## Construction — sortie de `jenga build`
-Commande lancée :
+Commande lancée dans le dossier du projet, après suppression du dossier `Build/` :
+
 ```
 jenga build
 ```
 
-Sortie réelle sur ma machine :
-```
-(coller ici la sortie complète et réelle de « jenga build »)
+```text
+Loading workspace...
+
+Configuration: Debug
+Target:        Windows x86_64
+Toolchain:     clang-mingw
+
+Build Order (1 projects):
+  1. Salle [CONSOLE_APP]
+
+
+╔══════════════════════════════════════════════════════════════════════════════════════════════╗
+║  Project: Salle                                                           Kind: CONSOLE_APP  ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════╝
+
+ℹ Found 1 source file(s)
+✓   [1/1] Compiled: main.cpp
+ℹ Linking...
+✓ Built: Build\Bin\Debug-Windows\Salle\Salle.exe
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────┐
+│  ✓ Build Successful                                                             Time: 0.48s  │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+                                BUILD COMPLETED                                 
+════════════════════════════════════════════════════════════════════════════════
+Projects Built:  1/1
+Time:           0.48s
+Status:         ✓ SUCCESS
+════════════════════════════════════════════════════════════════════════════════
 ```
 
-## Explication
-- `workspace("Salle")` regroupe le(s) projet(s).
-- `configurations(["Debug", "Release"])` déclare les deux configs.
-- `targetoses(...)` / `targetarchs(...)` : les plateformes visées (bureau x86-64).
-- `consoleapp()` : type d'exécutable (application console).
-- `language("C++")` + `cppdialect("C++20")` : le langage et sa norme.
-- `files(["src/**/*.cpp"])` : les sources, par motif glob.
+## Ce que je lis dans cette sortie
 
-Le programme ne fait rien encore : `main` rend zéro. Le but de l'exercice est seulement
-d'avoir un **fichier de projet valide qui construit**, socle sur lequel la salle se
-remplira aux chapitres suivants.
+- Jenga a choisi seul la configuration **Debug** (la première de `configurations`), la cible **Windows x86_64** (la machine hôte) et la toolchain **clang-mingw**. Aucune des trois n'est écrite dans le fichier.
+- Le motif `src/**/*.cpp` a trouvé **1 fichier source**.
+- L'exécutable est rangé dans `Build\Bin\Debug-Windows\Salle\Salle.exe` : le dossier de sortie suit la convention configuration-système-projet.
+- Le programme, lancé ensuite, rend 0.
